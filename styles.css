@@ -1,0 +1,159 @@
+:root {
+    /* Couleurs primaires */
+    --very-dark-blue: hsl(233, 47%, 7%); /* fond principal */
+    --dark-blue: hsl(244, 38%, 16%); /* fond de la carte */
+    --soft-violet: hsl(277, 64%, 61%); /* accent */
+  
+    /* Couleurs neutres */
+    --white: hsl(0, 0%, 100%); /* titre principal, statistiques */
+    --white-paragraph: hsla(0, 0%, 100%, 0.75); /* paragraphe principal */
+    --white-headings: hsla(0, 0%, 100%, 0.6); /* titres des statistiques */
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    background-color: var(--very-dark-blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+  }
+  
+  main {
+    max-width: 1100px;
+    width: 100%;
+  }
+  
+  .card {
+    display: flex;
+    flex-direction: column-reverse;
+    background-color: var(--dark-blue);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .card-content {
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  h1 {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  
+  h1 span {
+    color: var(--soft-violet);
+  }
+  
+  .description {
+    color: var(--white-paragraph);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    padding: 0 0.5rem;
+  }
+  
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .stat-number {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .stat-title {
+    color: var(--white-headings);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-family: 'Lexend Deca', sans-serif;
+  }
+  
+  .card-image {
+    position: relative;
+    height: 240px;
+    background: url('./images/image-header-mobile.jpg') no-repeat center/cover;
+  }
+  
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--soft-violet);
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+  }
+  
+  .attribution {
+    font-size: 11px;
+    text-align: center;
+    color: var(--white-paragraph);
+    margin-top: 1.5rem;
+  }
+  
+  .attribution a {
+    color: var(--soft-violet);
+    text-decoration: none;
+  }
+  
+  /* Media Query pour desktop */
+  @media (min-width: 768px) {
+    .card {
+      flex-direction: row;
+      max-height: 446px;
+    }
+    
+    .card-content {
+      width: 50%;
+      padding: 4rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .card-image {
+      width: 50%;
+      height: auto;
+      background: url('./images/image-header-desktop.jpg') no-repeat center/cover;
+    }
+    
+    h1 {
+      font-size: 2.25rem;
+      margin-bottom: 1.8rem;
+    }
+    
+    .description {
+      padding: 0;
+      margin-bottom: 4rem;
+    }
+    
+    .stats {
+      flex-direction: row;
+      justify-content: space-between;
+      padding-right: 2rem;
+    }
+  }
